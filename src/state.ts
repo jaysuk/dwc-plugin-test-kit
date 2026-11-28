@@ -19,6 +19,10 @@ export interface DwcState {
 	connected: boolean;
 	/** When true, controls disable themselves (uiStore.uiFrozen). */
 	uiFrozen: boolean;
+	/** DWC 3.7.1: there is no usable connection (uiStore.uiDisconnected). Counts towards uiStore.uiFrozen too. */
+	uiDisconnected: boolean;
+	/** DWC 3.7.1: a feed hold has frozen DWC's own channel (uiStore.uiFrozenByHold). Counts towards uiStore.uiFrozen; only `urgent` buttons stay enabled. */
+	uiFrozenByHold: boolean;
 	/** Every G-code string passed to machineStore.sendCode, in order. */
 	sentCodes: Array<string>;
 	/** Notifications raised via uiStore.makeNotification / log. */
@@ -38,6 +42,8 @@ function freshState(): DwcState {
 		model: makeObjectModel(),
 		connected: true,
 		uiFrozen: false,
+		uiDisconnected: false,
+		uiFrozenByHold: false,
 		sentCodes: [],
 		notifications: [],
 		files: {},

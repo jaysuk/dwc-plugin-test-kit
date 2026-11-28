@@ -100,6 +100,8 @@ import {
   patchModel,        // shallow-merge into the object model
   setConnected,      // toggle machineStore.isConnected
   setUiFrozen,       // toggle uiStore.uiFrozen
+  setUiDisconnected, // DWC 3.7.1 uiStore.uiDisconnected (also freezes uiFrozen)
+  setUiFrozenByHold, // DWC 3.7.1 uiStore.uiFrozenByHold: a feed hold blocks DWC's channel (also freezes uiFrozen; `urgent` buttons stay enabled)
   setFiles,          // seed machineStore.getFileList(dir)
   setGlobals,        // set the `global.*` map
   setMessageBox,     // set state.messageBox (M291)

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { useMachineStore } from "@/stores/machine";
 import { useUiStore } from "@/stores/ui";
 
-import { lastCode, mountInDwc, notifications, sentCodes, setConnected, setModel } from "../src/index";
+import { lastCode, mountInDwc, notifications, resetDwc, sentCodes, setConnected, setModel, setUiDisconnected, setUiFrozen, setUiFrozenByHold } from "../src/index";
 
 // A stand-in "plugin component" that uses the mocked DWC stores.
 const Probe = defineComponent({
@@ -60,5 +60,24 @@ describe("kit harness", () => {
 		expect(w.find(".status").text()).toBe("idle");
 		expect(w.find(".connected").text()).toBe("true");
 		expect(sentCodes()).toEqual([]);
+	});
+});
+
+describe("DWC 3.7.1 UI-store flags", () => {
+	it("uiDisconnected and uiFrozenByHold both freeze uiFrozen, and an urgent consumer can tell them apart", () => {
+		const ui = useUiStore();
+		expect([ui.uiFrozen, ui.uiDisconnected, ui.uiFrozenByHold]).toEqual([false, false, false]);
+
+		setUiFrozenByHold(true);
+		expect([ui.uiFrozen, ui.uiDisconnected, ui.uiFrozenByHold]).toEqual([true, false, true]);
+
+		resetDwc();
+		setUiDisconnected(true);
+		expect([ui.uiFrozen, ui.uiDisconnected, ui.uiFrozenByHold]).toEqual([true, true, false]);
+
+		resetDwc();
+		setUiFrozen(true);
+		expect([ui.uiFrozen, ui.uiDisconnected, ui.uiFrozenByHold]).toEqual([true, false, false]);
+		resetDwc();
 	});
 });

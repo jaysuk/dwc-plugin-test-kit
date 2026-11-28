@@ -54,6 +54,10 @@ export function setModel(model: Record<string, unknown>): void { dwc.model = mod
 export function patchModel(patch: Record<string, unknown>): void { Object.assign(dwc.model, patch); }
 export function setConnected(connected: boolean): void { dwc.connected = connected; }
 export function setUiFrozen(frozen: boolean): void { dwc.uiFrozen = frozen; }
+/** DWC 3.7.1's `uiStore.uiDisconnected` (no usable connection). Also freezes `uiFrozen`, as in DWC. */
+export function setUiDisconnected(disconnected: boolean): void { dwc.uiDisconnected = disconnected; }
+/** DWC 3.7.1's `uiStore.uiFrozenByHold` (a feed hold blocks DWC's own channel). Also freezes `uiFrozen`; an `urgent` button stays enabled. */
+export function setUiFrozenByHold(held: boolean): void { dwc.uiFrozenByHold = held; }
 export function setFiles(directory: string, files: Array<{ name: string; isDirectory: boolean }>): void {
 	dwc.files[directory] = files;
 }

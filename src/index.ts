@@ -23,6 +23,8 @@ export {
 	patchModel,
 	setConnected,
 	setUiFrozen,
+	setUiDisconnected,
+	setUiFrozenByHold,
 	setFiles,
 	setGlobals,
 	setMessageBox,

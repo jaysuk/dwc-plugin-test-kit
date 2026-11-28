@@ -34,6 +34,7 @@ export enum MachineStatus {
 	paused = "paused",
 	resuming = "resuming",
 	cancelling = "cancelling",
+	held = "held", // RRF 3.7.1 feed hold
 	processing = "processing",
 	simulating = "simulating",
 	busy = "busy",
